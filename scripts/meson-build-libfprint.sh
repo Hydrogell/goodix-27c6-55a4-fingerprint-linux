@@ -14,5 +14,6 @@ if [ ! -d "$SRC" ] || [ ! -f "$SRC/meson.build" ]; then
 fi
 rm -rf "$SRC/build"
 meson setup "$SRC/build" "$SRC" \
-  -Ddrivers=goodixtls55x4 -Dintrospection=false -Ddoc=false
+  -Ddrivers=goodixtls55x4 -Dintrospection=false -Ddoc=false \
+  -Dudev_rules=disabled -Dudev_hwdb=disabled
 ninja -C "$SRC/build"
