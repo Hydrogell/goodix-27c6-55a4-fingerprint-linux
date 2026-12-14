@@ -29,9 +29,9 @@ Co.,Ltd. Goodix FingerPrint Device`)
 Machines known to ship this sensor, from
 [linux-hardware.org][lhw] and from reports:
 
-- Lenovo **ThinkBook** 13 / 14 / 15 — including 14-IIL (20SL), 14s IWL,
-  and 15 G2 ITL (20VE), which is what this was developed on
-- Lenovo **ThinkPad** E14 / E15
+- Lenovo **ThinkBook** 13 / 14 / 15 / 15p — including 14-IIL (20SL), 14s IWL,
+  15 G2 ITL (20VE, what this was developed on), and 15p (#5)
+- Lenovo **ThinkPad** E14 / E15 — including E14 Gen 2 (#2, #6)
 - Lenovo **IdeaPad 3 14**
 - Lenovo **ZHAOYANG K4e**
 
@@ -79,8 +79,9 @@ trials, which is not reachable by hand.
 ## Install
 
 Developed and tested on **Fedora 44**, against `fprintd` 1.94.5 and the distro's
-own `libfprint` 1.94.10, kernel 7.1, Python 3.14. Ubuntu 22.04 is reported
-working in #2. Other distributions should work — a report either way is welcome.
+own `libfprint` 1.94.10, kernel 7.1, Python 3.14. Also confirmed working on
+**Ubuntu** 22.04 / 26.04 / 26.10 (#2, #6, #7) and **Arch Linux** (#5). Other
+distributions should work — a report either way is welcome.
 
 Build dependencies first:
 
@@ -90,12 +91,19 @@ sudo dnf install meson ninja-build gcc gcc-c++ libgusb-devel nss-devel \
     gobject-introspection-devel libgudev-devel pixman-devel doctest-devel cmake
 ```
 
-Debian/Ubuntu (tested on 22.04, ThinkPad E14 Gen 2 — see #2):
+Debian/Ubuntu (tested on 22.04, 26.04, 26.10 — see #2, #6, #7):
 
 ```sh
 sudo apt install meson ninja-build gcc g++ cmake pkg-config git \
     libglib2.0-dev libgusb-dev libusb-1.0-0-dev libnss3-dev libssl-dev \
     libcairo2-dev libpixman-1-dev libgudev-1.0-dev libopencv-dev doctest-dev
+```
+
+Arch Linux (tested on ThinkBook 15p — see #5):
+
+```sh
+sudo pacman -S --needed base-devel git meson ninja cmake glib2 libgusb \
+    libusb nss openssl cairo pixman libgudev opencv doctest
 ```
 
 Then:
@@ -273,16 +281,20 @@ their own, for anyone working on other sensors in this family.
 
 ## Reporting problems and contributing
 
-Reports from other 55a4 machines are the most useful thing anyone can send —
-this was tested on exactly one unit. Read [`CONTRIBUTING.md`](CONTRIBUTING.md)
-first: it says what to include, and, more importantly, **what never to attach**.
-A USB trace of this sensor is your fingerprint in a file, and anyone who has the
-file can decrypt it.
+- **It works on your machine:** post your laptop model, distro, and firmware
+  version in the [Tested machines & distributions](https://github.com/Hydrogell/goodix-27c6-55a4-fingerprint-linux/discussions/8)
+  Discussion thread rather than opening an issue.
+- **Bugs or regressions:** open an issue. Read [`CONTRIBUTING.md`](CONTRIBUTING.md)
+  first: it says what to include, and, more importantly, **what never to attach**.
+  A USB trace of this sensor is your fingerprint in a file, and anyone who has
+  the file can decrypt it.
 
 ## Limitations and caveats
 
-- Tested on exactly **one** 55a4 unit, by one person. Treat the numbers as
-  indicative.
+- The accuracy numbers in `## Status` were measured on **one** 55a4 unit, by one
+  person; treat them as indicative. Enrol, verify, and PAM login are confirmed
+  working across multiple 55a4 units (ThinkBook 15 G2 ITL, ThinkBook 15p,
+  ThinkPad E14 Gen 2) and firmware revisions (`10062`, `10063`).
 - FDT threshold learning is deliberately **restricted to the 55a4** by device
   id: the 55b4 ships three different threshold tables and applying one learned
   set to it would raise its finger-lift threshold by roughly a third, which

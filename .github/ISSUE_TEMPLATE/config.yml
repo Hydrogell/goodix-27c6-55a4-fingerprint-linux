@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 'Working hardware report ("It works on my machine!")'
+    url: https://github.com/Hydrogell/goodix-27c6-55a4-fingerprint-linux/discussions/8
+    about: Report a working laptop model, distro, or firmware revision in Discussions rather than opening an issue (never attach USB captures or .pgm images).

@@ -76,11 +76,12 @@ should come with numbers or a log, in the style of `docs/TECHNICAL.md`.
 
 ## Scope
 
-This has been tested on exactly one 55a4 unit, by one person; the README's
-numbers are indicative, not a characterisation. So the useful contributions are:
+Multiple 55a4 units are now confirmed working, while the accuracy table in the
+README reflects measurements on one unit. Useful contributions are:
 
-- **A report from another 55a4 machine**, working or not. linux-hardware.org
-  lists 783 of them; this driver has seen one. If capture is unreliable, try
+- **A report from another 55a4 machine.** If it works, post your laptop model,
+  distro, and firmware string in [Tested machines & distributions](https://github.com/Hydrogell/goodix-27c6-55a4-fingerprint-linux/discussions/8).
+  If something is broken, open a bug issue. If capture is unreliable, try
   `GOODIX55X4_TOUCH_DIFF=200` first and say which value worked.
 - **A report from a 55b4.** FDT threshold learning is restricted to the 55a4 by
   device id, because the 55b4 ships different threshold tables; the flag to try
